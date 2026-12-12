@@ -1,0 +1,14 @@
+--with-distro=@DISTRO@
+--with-android-sdk=@ANDROID_SDK@
+--with-android-ndk=@ANDROID_NDK@
+--with-android-package-name=@ANDROID_PACKAGE_NAME@
+--with-external-tar=@TARBALLS@
+--with-parallelism=@JOBS@
+--with-vendor=Tantu
+--enable-release-build
+--enable-ccache
+--without-doxygen
+--disable-online-update
+--disable-scripting-beanshell
+--disable-scripting-javascript
+--disable-coinmp
