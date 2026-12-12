@@ -14,7 +14,7 @@
 # (the upstream viewer's baseline profile).
 set -euo pipefail
 PKG=$(cd "$1" && pwd)
-OUT=$2
+OUT=$(realpath -m "$2")   # absolute: zip runs from inside the staging folder
 [ -d "$PKG/jniLibs" ] && [ -d "$PKG/assets" ] || { echo "error: $PKG is not a package directory" >&2; exit 1; }
 
 STAGE=$(mktemp -d)
@@ -29,6 +29,6 @@ cp "$PKG/BUILDINFO.txt" "$STAGE/BUILDINFO.txt"
 # Fixed timestamps and sorted entries so the same input gives the same zip.
 find "$STAGE" -exec touch -h -t 202601010000 {} +
 rm -f "$OUT"
-(cd "$STAGE" && find . -type f | LC_ALL=C sort | sed 's|^\./||' | zip -q -X -9 -@ "$OLDPWD/$OUT.tmp")
+(cd "$STAGE" && find . -type f | LC_ALL=C sort | sed 's|^\./||' | zip -q -X -9 -@ "$OUT.tmp")
 mv "$OUT.tmp" "$OUT"
 echo "app zip: $OUT ($(du -h "$OUT" | cut -f1))"
